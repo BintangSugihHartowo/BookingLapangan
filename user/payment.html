@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booking Tersimpan — Garuda Futsal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="payment" data-tab="payment">
+<div id="app-header"></div>
+<main class="page wrap-pay">
+  <div class="title-block">
+    <div>
+      <h1 class="page-title">Booking Tersimpan</h1>
+      <p class="subtitle">Langkah terakhir: tentukan status pembayaran untuk booking ini.</p>
+    </div>
+  </div>
+
+  <section class="panel" style="margin-bottom:10px">
+    <div class="section-label">Ringkasan Booking</div>
+    <div class="summary">
+      <div>
+        <div class="name" id="s-name"></div>
+        <div class="meta" id="s-meta"></div>
+      </div>
+      <div>
+        <div class="total-label">Total Tagihan</div>
+        <div class="total-value" id="s-total"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-heading" style="font-size:17px">Rencana Pembayaran</div>
+
+    <button class="opt" id="opt-dp" type="button"><div class="o-title">DP (Uang Muka) via Transfer</div><div class="o-sub" id="opt-dp-sub"></div></button>
+    <button class="opt" id="opt-lunas" type="button"><div class="o-title">Lunas Sekarang via Transfer</div><div class="o-sub" id="opt-lunas-sub"></div></button>
+
+    <div class="dp-card" id="dp-card">
+      <label for="dp-input">Jumlah DP</label>
+      <input id="dp-input" inputmode="numeric" autocomplete="off">
+      <div class="help">DP minimal 50% dari harga penuh</div>
+    </div>
+
+    <div class="transfer-box">
+      <h4>Transfer ke salah satu rekening berikut</h4>
+      <div class="acct-grid" id="accts"></div>
+      <div class="note" id="wa-note"></div>
+    </div>
+
+    <div class="btn-row" style="margin-top:34px">
+      <button class="btn btn-light" id="btn-back" type="button">Kembali</button>
+      <button class="btn btn-secondary" id="btn-done" type="button">Selesai</button>
+    </div>
+  </section>
+</main>
+<script src="app.js?v=11"></script>
+</body>
+</html>

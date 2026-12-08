@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daftar Booking — Garuda Futsal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="daftar" data-tab="jadwal">
+<div id="app-header"></div>
+<main class="page wrap-wide">
+  <div class="title-block">
+    <div>
+      <h1 class="page-title">Daftar Booking</h1>
+      <p class="subtitle" id="sub"></p>
+    </div>
+    <a class="btn btn-primary" href="booking.html">+ Tambah Booking</a>
+  </div>
+
+  <section class="filter-bar">
+    <input class="input" id="f-q" placeholder="Cari nama atau no.telp...">
+    <input class="input" id="f-date" type="date" aria-label="Tanggal main">
+    <select class="input has-chevron" id="f-sess" aria-label="Sesi">
+      <option value="">Semua sesi</option><option>Siang</option><option>Sore</option>
+    </select>
+    <select class="input has-chevron" id="f-status" aria-label="Status">
+      <option value="">Semua Status</option><option value="lunas">Lunas</option><option value="dp">DP</option><option value="belum">Belum Lunas</option>
+    </select>
+  </section>
+
+  <section class="table-panel">
+    <table class="data">
+      <thead><tr><th>Kode Booking</th><th>Tgl Main</th><th>Jam</th><th>Sesi</th><th>Tgl Booking</th><th>Status</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masuk — Garuda Futsal</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { padding-bottom: 60px; }
+  .auth-wrap { width: 100%; max-width: 520px; margin: 0 auto; padding: 0 16px; }
+  .auth-panel { padding: 36px 36px 40px; }
+  .switch {
+    display: flex; height: 46px; background: var(--track);
+    border-radius: 999px; margin-bottom: 28px;
+  }
+  .sw {
+    flex: 1; border: 0; background: transparent; font-family: inherit;
+    font-size: 18px; color: var(--tab-muted); border-radius: 999px; cursor: pointer;
+  }
+  .sw.active { background: var(--navy); color: #fff; font-weight: 500; }
+  .panel .switch .sw.active { background: #fff; color: var(--navy); }
+  .auth-panel .btn { width: 100%; margin-top: 6px; background: var(--offwhite); color: #000; }
+  .auth-panel .btn:disabled { opacity: .6; cursor: wait; }
+  #err { min-height: 22px; margin-top: 16px; font-size: 15px; color: #ffb3b3; text-align: center; }
+  .header .brand-title { font-size: 24px; }
+  @media (max-width: 600px) {
+    .header { padding: 0 18px; height: 84px; }
+    .brand img, .brand .logo-ph { width: 56px; height: 56px; }
+    .brand-tag { font-size: 14px; }
+    .auth-panel { padding: 28px 22px 32px; }
+    h1.page-title { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a class="brand" href="masuk.html">
+    <img src="assets/logo.png" alt="Garuda Futsal">
+    <div>
+      <div class="brand-title">Garuda Futsal</div>
+      <div class="brand-tag">Booking lapangan online</div>
+    </div>
+  </a>
+</div>
+
+<main class="auth-wrap">
+  <div class="title-block centered">
+    <h1 class="page-title" id="judul">Masuk</h1>
+    <p class="subtitle" id="sub">Masuk dengan nomor telepon Anda</p>
+  </div>
+
+  <div class="panel auth-panel">
+    <div class="switch">
+      <button type="button" class="sw active" id="tab-login">Masuk</button>
+      <button type="button" class="sw" id="tab-daftar">Daftar Baru</button>
+    </div>
+
+    <form id="form-login" novalidate>
+      <div class="field">
+        <label for="l-telp">Nomor Telepon</label>
+        <div class="input-wrap">
+          <input class="input" id="l-telp" inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxxx">
+        </div>
+      </div>
+      <div class="field">
+        <label for="l-pass">Password</label>
+        <div class="input-wrap">
+          <input class="input" id="l-pass" type="password" autocomplete="current-password">
+        </div>
+      </div>
+      <button class="btn" type="submit">Masuk</button>
+    </form>
+
+    <form id="form-daftar" class="hidden" novalidate>
+      <div class="field">
+        <label for="d-nama">Nama</label>
+        <div class="input-wrap">
+          <input class="input" id="d-nama" maxlength="50" autocomplete="name">
+        </div>
+      </div>
+      <div class="field">
+        <label for="d-telp">Nomor Telepon</label>
+        <div class="input-wrap">
+          <input class="input" id="d-telp" inputmode="tel" autocomplete="tel" placeholder="0812xxxxxxxx">
+        </div>
+      </div>
+      <div class="field">
+        <label for="d-pass">Password</label>
+        <div class="input-wrap">
+          <input class="input" id="d-pass" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter">
+        </div>
+      </div>
+      <button class="btn" type="submit">Buat Akun</button>
+    </form>
+
+    <div id="err"></div>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const err = $('err');
+
+function pindah(role) {
+  location.href = (role === 'pelanggan') ? 'booking.html' : 'index.html';
+}
+
+function tampilTab(login) {
+  $('form-login').classList.toggle('hidden', !login);
+  $('form-daftar').classList.toggle('hidden', login);
+  $('tab-login').classList.toggle('active', login);
+  $('tab-daftar').classList.toggle('active', !login);
+  $('judul').textContent = login ? 'Masuk' : 'Daftar Baru';
+  $('sub').textContent = login ? 'Masuk dengan nomor telepon Anda' : 'Buat akun untuk mulai booking';
+  err.textContent = '';
+}
+$('tab-login').onclick  = () => tampilTab(true);
+$('tab-daftar').onclick = () => tampilTab(false);
+
+async function kirim(url, data, tombol) {
+  err.textContent = '';
+  tombol.disabled = true;
+  try {
+    const r = await fetch(url, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(data)
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { err.textContent = j.error || 'Terjadi kesalahan'; return; }
+    pindah(j.role);
+  } catch (e) {
+    err.textContent = 'Tidak bisa terhubung ke server';
+  } finally {
+    tombol.disabled = false;
+  }
+}
+
+$('form-login').onsubmit = e => {
+  e.preventDefault();
+  kirim('api/login.php',
+    {username: $('l-telp').value, password: $('l-pass').value},
+    e.target.querySelector('button'));
+};
+
+$('form-daftar').onsubmit = e => {
+  e.preventDefault();
+  kirim('api/register.php',
+    {nama: $('d-nama').value, telepon: $('d-telp').value, password: $('d-pass').value},
+    e.target.querySelector('button'));
+};
+
+// لو الزبون مسجّل مسبقاً، حوّله مباشرة
+fetch('api/me.php').then(r => r.ok ? r.json() : null).then(j => {
+  if (j && j.role) pindah(j.role);
+}).catch(() => {});
+</script>
+</body>
+</html>

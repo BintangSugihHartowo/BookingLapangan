@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jadwal Hari Ini — Garuda Futsal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="jadwal" data-tab="jadwal">
+<div id="app-header"></div>
+<main class="page wrap-wide">
+  <div class="title-block">
+    <div>
+      <h1 class="page-title">Jadwal Hari Ini</h1>
+      <p class="subtitle" id="sub"></p>
+    </div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <input type="date" id="date-input" class="input" style="width:190px;height:50px;font-size:17px" aria-label="Pilih tanggal">
+      <a class="btn btn-secondary" href="daftar.html">Daftar Booking</a>
+      <a class="btn btn-green" href="booking.html">+ Booking Baru</a>
+    </div>
+  </div>
+
+  <section class="stats">
+    <div class="stat"><div class="s-label">Booking hari ini</div><div class="s-val" id="stat-today">0</div></div>
+    <div class="stat"><div class="s-label">Slot kosong</div><div class="s-val" id="stat-open">0</div></div>
+    <div class="stat"><div class="s-label">DP berjalan</div><div class="s-val" id="stat-dp">0</div></div>
+    <div class="stat"><div class="s-label">Laporan kerusakan</div><div class="s-val" id="stat-dmg">0</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="timeline-head">Linimasa Lapangan GF</div>
+    <div class="timeline-sub">
+      <span>Siang pukul 08.00 - 15.00 • Rp. 110.000/jam</span>
+      <span>|</span>
+      <span>Sore pukul 16.00 - 22.00 • Rp. 130.000/jam</span>
+    </div>
+    <div id="timeline"></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

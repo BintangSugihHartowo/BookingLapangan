@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan Kerusakan — Garuda Futsal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="kerusakan" data-tab="kerusakan">
+<div id="app-header"></div>
+<main class="page wrap-wide" style="width:calc(100% - 160px)">
+  <div class="title-block">
+    <div>
+      <h1 class="page-title">Laporan Kerusakan</h1>
+      <p class="subtitle" id="sub-list"></p>
+    </div>
+    <button class="btn btn-primary" id="btn-toggle" type="button">+ Tambah Laporan</button>
+  </div>
+
+  <div id="form-wrap" class="hidden"><form class="panel" id="form-damage" style="padding:30px 36px 34px" novalidate>
+    <div class="panel-heading" style="margin-bottom:14px">Tambah Laporan Baru</div>
+    <div id="form-damage-wrap">
+      <div class="grid-2" style="gap:36px">
+        <div class="field" style="margin-bottom:22px">
+          <label for="d-item" style="margin-bottom:10px">Nama Barang</label>
+          <input class="input" id="d-item" placeholder="Contoh: Bola Futsal, Gawang" style="height:56px;padding-right:16px" autocomplete="off">
+          <div class="error-text">Nama barang wajib diisi</div>
+        </div>
+        <div class="field" style="margin-bottom:22px">
+          <label for="sel-booking" style="margin-bottom:10px">Booking Terkait</label>
+          <select class="input has-chevron" id="sel-booking" style="height:56px;font-size:17px"></select>
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:22px">
+        <label for="d-desc" style="margin-bottom:10px">Deskripsi Kerusakan</label>
+        <input class="input" id="d-desc" style="height:56px;padding-right:16px" autocomplete="off">
+        <div class="error-text">Deskripsi wajib diisi</div>
+      </div>
+      <div class="grid-2" style="gap:36px">
+        <div class="field">
+          <label for="tgl-laporan" style="margin-bottom:10px">Tanggal Laporan</label>
+          <div class="input-wrap"><input class="input" id="tgl-laporan" readonly style="height:56px"><span data-icon="calendar"></span></div>
+          <div class="helper">Otomatis diisi tanggal hari ini</div>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:6px">
+        <button type="button" class="btn btn-light" id="btn-cancel">Batal</button>
+        <button type="submit" class="btn btn-secondary" id="form-damage-submit">Simpan Laporan</button>
+      </div>
+    </div>
+  </form></div>
+
+  <section class="damage-list" id="list-wrap"><div id="damage-list"></div></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

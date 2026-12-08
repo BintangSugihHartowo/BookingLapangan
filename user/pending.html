@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menunggu Verifikasi Pembayaran — Garuda Futsal</title>
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body data-page="pending" data-tab="payment">
+  <div id="app-header"></div>
+
+  <main class="page">
+    <div class="wrap-pay">
+      <div class="title-block centered">
+        <h1 class="page-title">Menunggu Verifikasi Pembayaran</h1>
+        <div class="subtitle" id="sub">Jangan tutup halaman ini. Sistem otomatis mengarahkan ke bukti booking setelah admin memverifikasi transfer Anda.</div>
+      </div>
+
+      <div class="panel pad-lg">
+        <!-- Badge status hidup -->
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px;">
+          <span class="badge badge-dp" id="p-live-badge" style="font-size:15px;">Status: Pending (Menunggu Konfirmasi Admin)</span>
+          
+        </div>
+
+        <!-- Kode Booking -->
+        <div class="code-box">
+          <div class="c-label">Kode Booking Anda</div>
+          <div class="c-code" id="p-code">GF - ----</div>
+          <div class="c-hint">Sertakan kode ini saat mengirim bukti transfer ke WhatsApp penjaga</div>
+        </div>
+
+        <!-- Ringkasan Detail Booking & Nominal Transfer -->
+        <div class="detail-grid" style="margin-bottom:24px;">
+          <div>
+            <div class="dl">Kode Booking</div>
+            <div class="dv" id="p-nama">-</div>
+          </div>
+          <div>
+            <div class="dl">Jadwal Main</div>
+            <div class="dv" id="p-jadwal">-</div>
+          </div>
+          <div>
+            <div class="dl">Total Tagihan</div>
+            <div class="dv" id="p-total">Rp0</div>
+          </div>
+          <div>
+            <div class="dl">Nominal Dikonfirmasi</div>
+            <div class="dv" style="color:#7fd16b;" id="p-nominal">Rp0</div>
+          </div>
+        </div>
+
+        <!-- Kotak Rekening & Petunjuk WA -->
+        <div class="transfer-box">
+          <h4>Rekening Tujuan Transfer Garuda Futsal</h4>
+          <div class="acct-grid" id="p-accts"></div>
+          <div class="note" id="p-wa-note"></div>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="btn-row" style="justify-content:space-between;margin-top:26px;">
+          <a href="index.html" class="btn btn-secondary">Kembali ke Jadwal</a>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <a href="#" target="_blank" class="btn btn-green" id="btn-kirim-wa">Kirim Bukti ke WhatsApp</a>
+            </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js?v=9"></script>
+</body>
+</html>

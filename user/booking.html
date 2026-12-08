@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Booking — Garuda Futsal</title>
+  <link rel="stylesheet" href="style.css?v=8">
+</head>
+<body data-page="booking" data-tab="booking">
+  <div id="app-header"></div>
+
+  <main class="page">
+    <div class="wrap-form">
+      <div class="title-block">
+        <div>
+          <h1 class="page-title">Tambah Booking</h1>
+          <div class="subtitle" id="sub">Lapangan Garuda Futsal Purbalingga</div>
+        </div>
+      </div>
+
+      <form id="form-booking" class="panel pad-lg">
+        <!-- Baris 1: Nama Pelanggan & No Telepon -->
+        <div class="grid-2">
+          <div class="field">
+            <label for="nama">Nama Pelanggan</label>
+            <div class="input-wrap" data-icon="person">
+              <input type="text" id="nama" class="input" placeholder="Masukkan nama pemesan" required>
+            </div>
+            <div class="error-text"></div>
+          </div>
+          <div class="field">
+            <label for="telp">No Telepon</label>
+            <div class="input-wrap" data-icon="phone">
+              <input type="text" id="telp" class="input" placeholder="08xxxxxxxxxx" required>
+            </div>
+            <div class="error-text"></div>
+          </div>
+        </div>
+
+        <!-- Baris 2: Pilih Sesi (Otomatis oleh sistem, terkunci dari klik manual) -->
+        <div class="field">
+          <label>Pilih Sesi</label>
+          <div class="session-cards" style="pointer-events: none; user-select: none;">
+            <button type="button" class="session-card selected" data-s="Siang" tabindex="-1">
+              <div class="s-name">siang (08.00–15.00)</div>
+              <div class="s-time">Tarif per jam lapangan</div>
+              <div class="s-price">Rp110.000 / jam</div>
+            </button>
+            <button type="button" class="session-card" data-s="Sore" tabindex="-1">
+              <div class="s-name">malam (15.00–22.00)</div>
+              <div class="s-time">Tarif per jam lapangan</div>
+              <div class="s-price">Rp130.000 / jam</div>
+            </button>
+          </div>
+          <div class="helper strong" id="sess-help">Harga mengikuti tabel produk; sesi terpilih: siang (08.00–15.00)</div>
+        </div>
+
+        <!-- Baris 3: Tanggal Main & Tanggal Booking -->
+        <div class="grid-2">
+          <div class="field">
+            <label for="tgl-main">Tanggal Main</label>
+            <div class="input-wrap" data-icon="calendar">
+              <input type="date" id="tgl-main" class="input" required>
+            </div>
+            <div class="error-text"></div>
+          </div>
+          <div class="field">
+            <label for="tgl-booking">Tanggal Booking</label>
+            <div class="input-wrap">
+              <input type="text" id="tgl-booking" class="input" readonly>
+            </div>
+            <div class="helper">Otomatis diisi tanggal hari ini</div>
+          </div>
+        </div>
+
+        <!-- Baris 4: Jam Mulai & Jam Selesai (Otomatis dari jadwal, bebas diubah user) -->
+        <div class="grid-2">
+          <div class="field">
+            <label for="jam-mulai">Jam Mulai</label>
+            <div class="input-wrap" data-icon="chevron">
+              <select id="jam-mulai" class="input has-chevron" required>
+                <option value="08.00">08.00</option>
+                <option value="09.00">09.00</option>
+                <option value="10.00">10.00</option>
+                <option value="11.00">11.00</option>
+                <option value="12.00">12.00</option>
+                <option value="13.00">13.00</option>
+                <option value="14.00">14.00</option>
+                <option value="15.00">15.00</option>
+                <option value="16.00">16.00</option>
+                <option value="17.00">17.00</option>
+                <option value="18.00">18.00</option>
+                <option value="19.00">19.00</option>
+                <option value="20.00">20.00</option>
+                <option value="21.00">21.00</option>
+              </select>
+            </div>
+            <div class="error-text"></div>
+          </div>
+          <div class="field">
+            <label for="jam-selesai">Jam Selesai</label>
+            <div class="input-wrap" data-icon="chevron">
+              <select id="jam-selesai" class="input has-chevron" required>
+                <option value="09.00">09.00</option>
+                <option value="10.00">10.00</option>
+                <option value="11.00">11.00</option>
+                <option value="12.00">12.00</option>
+                <option value="13.00">13.00</option>
+                <option value="14.00">14.00</option>
+                <option value="15.00">15.00</option>
+                <option value="16.00">16.00</option>
+                <option value="17.00">17.00</option>
+                <option value="18.00">18.00</option>
+                <option value="19.00">19.00</option>
+                <option value="20.00">20.00</option>
+                <option value="21.00">21.00</option>
+                <option value="22.00">22.00</option>
+              </select>
+            </div>
+            <div class="error-text"></div>
+          </div>
+        </div>
+
+        <!-- Baris 5: Estimasi Booking -->
+        <div class="field">
+          <label>Estimasi Booking</label>
+          <div class="estimate">
+            <span class="amt" id="est-amt">Rp110.000</span>
+            <span class="formula" id="est-formula">(1 jam x Rp110.000)</span>
+          </div>
+        </div>
+
+        <!-- Baris 6: Tombol Batal & Simpan Booking -->
+        <div class="btn-row">
+          <button type="button" id="btn-cancel" class="btn btn-light">Batal</button>
+          <button type="submit" class="btn btn-secondary">Simpan Booking</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="app.js?v=8"></script>
+</body>
+</html>
